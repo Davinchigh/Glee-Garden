@@ -1,8 +1,17 @@
+/**
+ * Tailwind theme for Glee Garden: white and ink, one deep garden green, a quiet sage, and terracotta used sparingly.
+ */
+
 import type { Config } from "tailwindcss"
 
-/** Glee Garden v2: white and ink, one deep garden green, a quiet sage, and terracotta used sparingly. */
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.ts"],
+  content: [
+    "./app/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./content/**/*.{ts,tsx}",
+    "./hooks/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
+  ],
   theme: {
     extend: {
       colors: {

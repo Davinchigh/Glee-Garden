@@ -1,29 +1,34 @@
 "use client"
 
+/**
+ * Site-wide motion: Lenis smooth scrolling, reveal-on-scroll, the statement highlight, and parallax.
+ * All of it switches off when the visitor prefers reduced motion.
+ */
+
 import { useEffect } from "react"
 import Lenis from "lenis"
 
 /**
- * Site-wide motion: smooth scrolling (Lenis), reveal-on-scroll, the hero opening,
- * and the statement whose words light up as you read. All of it switches off for reduced motion.
+ * Starts the page motion after mount and cleans it up on unmount.
+ * Reduced motion still reveals content, but skips Lenis and parallax.
  */
-export function Motion() {
+export function useSiteMotion() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const root = document.documentElement
     requestAnimationFrame(() => root.classList.add("loaded"))
 
-    const io = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in")
-            io.unobserve(e.target)
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in")
+            observer.unobserve(entry.target)
           }
         }),
       { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
     )
-    document.querySelectorAll("[data-reveal],[data-mask],.reveal-lines").forEach((el) => io.observe(el))
+    document.querySelectorAll("[data-reveal],[data-mask],.reveal-lines").forEach((el) => observer.observe(el))
 
     let lenis: Lenis | null = null
     let raf = 0
@@ -34,15 +39,15 @@ export function Motion() {
     const onFrame = () => {
       const vh = window.innerHeight
       if (statement && words.length) {
-        const r = statement.getBoundingClientRect()
-        const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1)
-        const lit = p * words.length
-        words.forEach((w, i) => (w.style.opacity = String(reduce ? 1 : Math.min(Math.max(lit - i + 1, 0.18), 1))))
+        const rect = statement.getBoundingClientRect()
+        const progress = Math.min(Math.max((vh * 0.85 - rect.top) / (rect.height + vh * 0.35), 0), 1)
+        const lit = progress * words.length
+        words.forEach((word, i) => (word.style.opacity = String(reduce ? 1 : Math.min(Math.max(lit - i + 1, 0.18), 1))))
       }
       if (!reduce)
         parallax.forEach((el) => {
-          const r = el.parentElement!.getBoundingClientRect()
-          const t = (r.top + r.height / 2 - vh / 2) / vh
+          const rect = el.parentElement!.getBoundingClientRect()
+          const t = (rect.top + rect.height / 2 - vh / 2) / vh
           el.style.transform = `translate3d(0, ${t * -8}%, 0) scale(1.15)`
         })
     }
@@ -60,11 +65,10 @@ export function Motion() {
       window.addEventListener("scroll", onFrame, { passive: true })
     }
     return () => {
-      io.disconnect()
+      observer.disconnect()
       cancelAnimationFrame(raf)
       lenis?.destroy()
       window.removeEventListener("scroll", onFrame)
     }
   }, [])
-  return null
 }

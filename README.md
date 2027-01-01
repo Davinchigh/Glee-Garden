@@ -8,12 +8,32 @@ A concept garden care business for Accra, from brand to website: care plans and 
 
 **Built with:** Next.js, React, TypeScript and Tailwind CSS.
 
+## How the code is organised
+
+The home page is a list of sections. Copy lives in `content/`, pricing and the visit request live in `lib/`, interactive state lives in `hooks/`, and markup lives in `components/`. `docs/ARCHITECTURE.md` explains each layer.
+
+```
+app/            pages and global CSS
+components/     layout, sections, and interactive UI
+content/        words, prices, and lists
+hooks/          React state and browser effects
+lib/            estimate and visit request
+tests/          unit tests for pricing and content
+docs/           architecture note and screenshot
+```
+
+## Run locally
+
 ```bash
 pnpm install
 pnpm dev
+pnpm lint
+pnpm test
 pnpm typecheck
 pnpm build
 ```
+
+`pnpm build` writes a static export to `out/`.
 
 ---
 

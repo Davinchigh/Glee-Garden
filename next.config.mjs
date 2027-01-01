@@ -1,4 +1,7 @@
-/** Static site: every page is pre-built, so it can be hosted on any static host (Cloudflare, Netlify or Vercel). */
+/**
+ * Next.js config for a static export.
+ * Every page is pre-built, so the site can be hosted on any static host.
+ */
 const nextConfig = {
   output: "export",
   trailingSlash: true,

@@ -1,34 +1,23 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Logo } from "@/components/logo"
+/**
+ * Floating site header: logo, section links, visit button, and the mobile menu.
+ * Scroll behaviour lives in useHeaderScroll so this file can stay about markup.
+ */
 
-const links = [
-  ["Services", "#services"],
-  ["Build a plan", "#build"],
-  ["Plans", "#plans"],
-  ["Guide", "#guide"],
-  ["About", "#about"],
-]
+import { useState } from "react"
+import { Logo } from "@/components/brand/logo"
+import { navLinks } from "@/content/site"
+import { useHeaderScroll } from "@/hooks/use-header-scroll"
 
-/** A floating, translucent nav: frosted glass that tightens as you scroll and tucks away when you scroll down. */
+/**
+ * Frosted nav that tightens as you scroll and tucks away when you scroll down.
+ * The mobile menu is a separate panel under the pill, closed when a link is chosen.
+ */
 export function Header() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  useEffect(() => {
-    let last = window.scrollY
-    const on = () => {
-      const y = window.scrollY
-      setScrolled(y > 24)
-      setHidden(y > 500 && y > last + 4)
-      if (y < last - 4) setHidden(false)
-      last = y
-    }
-    on()
-    window.addEventListener("scroll", on, { passive: true })
-    return () => window.removeEventListener("scroll", on)
-  }, [])
+  const { scrolled, hidden } = useHeaderScroll()
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-3 sm:top-5">
       <nav
@@ -41,7 +30,7 @@ export function Header() {
           <Logo />
         </a>
         <ul className="hidden items-center md:flex">
-          {links.map(([label, href]) => (
+          {navLinks.map(({ label, href }) => (
             <li key={href}>
               <a href={href} className="inline-flex min-h-11 items-center rounded-full px-4 text-[15px] text-ink-soft transition-colors hover:bg-black/[0.05] hover:text-ink">
                 {label}
@@ -72,7 +61,7 @@ export function Header() {
         hidden={!open}
       >
         <ul className="grid p-3">
-          {[...links, ["Book a visit", "#visit"]].map(([label, href]) => (
+          {[...navLinks, { label: "Book a visit", href: "#visit" }].map(({ label, href }) => (
             <li key={href}>
               <a href={href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3.5 text-xl tracking-tight text-ink hover:bg-black/[0.04]">
                 {label}
