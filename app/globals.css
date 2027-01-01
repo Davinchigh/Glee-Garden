@@ -1,3 +1,5 @@
+/* Global styles: fonts, Tailwind layers, shared classes, and the motion the page relies on. */
+
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/inter-tight";

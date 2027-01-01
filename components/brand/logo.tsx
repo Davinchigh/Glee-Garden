@@ -1,4 +1,12 @@
-/** The Glee Garden mark: a sprout rising out of a smile, drawn in one weight of line. */
+/**
+ * Glee Garden mark and wordmark.
+ * The mark is a sprout rising out of a smile, drawn in one weight of line.
+ */
+
+/**
+ * The sprout-and-smile icon.
+ * Colour defaults to garden green. Pass light surfaces a white stroke from the parent.
+ */
 export function Mark({ className = "h-8 w-8", color = "#1F4D3A" }: { className?: string; color?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -10,6 +18,10 @@ export function Mark({ className = "h-8 w-8", color = "#1F4D3A" }: { className?:
   )
 }
 
+/**
+ * Mark plus the Glee Garden name.
+ * Set light when the logo sits on a dark background.
+ */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2">
